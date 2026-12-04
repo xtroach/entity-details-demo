@@ -6,7 +6,7 @@
 # published, so only this stage needs the .NET SDK.
 # Base images are pinned by digest so every build uses exactly the same image. The tag stays for
 # readability; Dependabot (.github/dependabot.yml) opens a PR when a new digest is published.
-FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:2fa828c68761b1b8c23d7662dc134421b9d3b59fe1425fdbc80804e390cdb24d AS publish
+FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff AS publish
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 # Repo-wide build settings: central package versions (required to restore), the SDK pin and
@@ -22,7 +22,7 @@ RUN dotnet publish "./EntityDetails.BlazorClient.csproj" -c $BUILD_CONFIGURATION
 
 # This stage serves the published wwwroot. API_BASE_URL, when set, overrides the ApiBaseUrl the
 # browser reads from appsettings.json (see docker-entrypoint.d/40-api-base-url.sh).
-FROM nginx:alpine@sha256:62ff2089abf5a9ed33bd232895bef5e22f7bb4b200675cec49a5ebc48e3d4ac8 AS final
+FROM nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae AS final
 # Links the published GHCR package to this repository (shown on the repo page; lets its workflows push).
 LABEL org.opencontainers.image.source="https://github.com/xtroach/entity-details-demo"
 COPY BlazorClient/src/EntityDetails.BlazorClient/nginx.conf /etc/nginx/conf.d/default.conf
